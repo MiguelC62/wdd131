@@ -1,11 +1,14 @@
 // Gallery page: all artwork cards, filtered by category and sorted.
 import { artworks } from "./artworks.js";
-import { createCard } from "./cards.js";
+import { createCard, formatPrice, formatSize } from "./cards.js";
 
 const galleryContainer = document.querySelector("#gallery-artworks");
 const filterButtons = document.querySelectorAll(".filter-button");
 const sortSelect = document.querySelector("#sort");
 const resultsMessage = document.querySelector("#results-message");
+const dialog = document.querySelector("#artwork-dialog");
+const dialogContent = document.querySelector("#dialog-content");
+const closeButton = document.querySelector("#close-dialog");
 const STORAGE_KEY = "arteClaudiaCategory";
 
 const categories = [...filterButtons].map((button) => button.dataset.category);
@@ -43,7 +46,7 @@ function displayGallery() {
     : artworks.filter((artwork) => artwork.category === currentCategory);
   const sorted = sortArtworks(filtered, sortSelect.value);
 
-  galleryContainer.innerHTML = sorted.map(createCard).join("");
+  galleryContainer.innerHTML = sorted.map((artwork) => createCard(artwork, true)).join("");
 
   const label = currentCategory === "All" ? "all categories" : currentCategory;
   const word = sorted.length === 1 ? "painting" : "paintings";
@@ -64,5 +67,29 @@ filterButtons.forEach((button) => {
 });
 
 sortSelect.addEventListener("change", displayGallery);
+
+// Large view of a painting: opens on click, closes with Esc, the button or a click outside
+function openArtwork(artwork) {
+  dialogContent.innerHTML = `
+    <img src="${artwork.image}" alt="${artwork.alt}" width="800" height="800">
+    <figcaption id="dialog-title"><span lang="es">${artwork.title}</span> · ${formatSize(artwork)} · ${formatPrice(artwork)}</figcaption>`;
+  dialog.showModal();
+}
+
+galleryContainer.addEventListener("click", (event) => {
+  const button = event.target.closest(".zoom-button");
+  if (button) {
+    const artwork = artworks.find((item) => item.id === Number(button.dataset.id));
+    openArtwork(artwork);
+  }
+});
+
+closeButton.addEventListener("click", () => dialog.close());
+
+dialog.addEventListener("click", (event) => {
+  if (event.target === dialog) {
+    dialog.close();
+  }
+});
 
 displayGallery();

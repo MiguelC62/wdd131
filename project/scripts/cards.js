@@ -11,10 +11,19 @@ export function formatSize(artwork) {
   return `${artwork.width} × ${artwork.height} in (${widthCm} × ${heightCm} cm)`;
 }
 
-export function createCard(artwork) {
+function createImage(artwork) {
+  return `<img src="${artwork.thumbnail}" srcset="${artwork.thumbnail} 1x, ${artwork.image} 2x" alt="${artwork.alt}" width="400" height="400" loading="lazy">`;
+}
+
+// With zoom, the image is a button that opens the large version (gallery page)
+export function createCard(artwork, zoom = false) {
+  const image = zoom
+    ? `<button class="zoom-button" type="button" data-id="${artwork.id}" aria-label="Enlarge ${artwork.title}">${createImage(artwork)}</button>`
+    : createImage(artwork);
+
   return `
     <article class="card">
-      <img src="${artwork.thumbnail}" srcset="${artwork.thumbnail} 1x, ${artwork.image} 2x" alt="${artwork.alt}" width="400" height="400" loading="lazy">
+      ${image}
       <div class="card-body">
         <h3 lang="es">${artwork.title}</h3>
         <p>${artwork.category} · ${artwork.year}</p>

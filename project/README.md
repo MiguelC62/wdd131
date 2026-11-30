@@ -18,7 +18,7 @@ project/
 ├── scripts/
 │   ├── main.js          Menu and footer (every page)
 │   ├── home.js          Featured artwork and new work alerts
-│   ├── gallery.js       Gallery filter and sorting
+│   ├── gallery.js       Gallery filter, sorting and large view
 │   ├── contact.js       Contact form (painting list and fields by reason)
 │   ├── thankyou.js      Message counter on the confirmation page
 │   ├── cards.js         Artwork card helpers (home, gallery, contact)
