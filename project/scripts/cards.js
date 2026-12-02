@@ -12,7 +12,7 @@ export function formatSize(artwork) {
 }
 
 function createImage(artwork) {
-  return `<img src="${artwork.thumbnail}" srcset="${artwork.thumbnail} 1x, ${artwork.image} 2x" alt="${artwork.alt}" width="400" height="400" loading="lazy">`;
+  return `<img src="${artwork.thumbnail}" srcset="${artwork.thumbnail} 1x, ${artwork.image} 2x" alt="${artwork.alt}" width="400" height="400" loading="lazy" decoding="async">`;
 }
 
 // With zoom, the image is a button that opens the large version (gallery page)

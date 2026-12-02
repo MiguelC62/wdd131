@@ -71,7 +71,7 @@ sortSelect.addEventListener("change", displayGallery);
 // Large view of a painting: opens on click, closes with Esc, the button or a click outside
 function openArtwork(artwork) {
   dialogContent.innerHTML = `
-    <img src="${artwork.image}" alt="${artwork.alt}" width="800" height="800">
+    <img src="${artwork.image}" alt="${artwork.alt}" width="800" height="800" loading="lazy" decoding="async">
     <figcaption id="dialog-title"><span lang="es">${artwork.title}</span> · ${formatSize(artwork)} · ${formatPrice(artwork)}</figcaption>`;
   dialog.showModal();
 }
